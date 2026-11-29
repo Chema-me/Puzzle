@@ -18,6 +18,13 @@
   a.quotelink{color:#D00; text-decoration:underline}
   a.quotelink:hover{color:#F00}
 
+  .topClock{
+    background:#E04000; color:#fff;
+    font-size:11px; padding:4px 8px;
+    display:flex; justify-content:space-between;
+    border-bottom:2px solid #800000;
+    font-weight:bold;
+  }
   .boardList{
     font-size:9pt;
     padding:5px;
@@ -27,21 +34,14 @@
   }
   .boardList a{margin:0 2px}
   .boardList .current{font-weight:bold; color:#CC1105}
-
   .boardTitle{
     font-family:Tahoma, sans-serif;
-    font-size:28pt;
-    font-weight:bold;
-    color:#AF0A0F;
-    letter-spacing:-2px;
-    text-align:center;
-    margin:0;
+    font-size:28pt; font-weight:bold;
+    color:#AF0A0F; letter-spacing:-2px;
+    text-align:center; margin:0;
   }
   .boardSubtitle{
-    text-align:center;
-    font-size:9pt;
-    color:#666;
-    margin-bottom:15px;
+    text-align:center; font-size:9pt; color:#666; margin-bottom:15px;
   }
   hr{border:0; border-top:1px solid #D9BFB7; margin:15px 0}
   hr.abovePostForm{width:90%}
@@ -49,16 +49,13 @@
   .postForm{margin:0 auto; width:fit-content}
   .postForm table{border-collapse:collapse}
   .postForm td:first-child{
-    background:#EEAA88;
-    color:#000; font-weight:bold;
-    border:1px solid #000;
-    padding:2px 5px; font-size:10pt;
+    background:#EEAA88; color:#000; font-weight:bold;
+    border:1px solid #000; padding:2px 5px; font-size:10pt;
   }
   .postForm td:last-child{border:1px solid #000; padding:0}
   .postForm input, .postForm textarea{
     border:none; outline:none;
-    font-family:Arial; font-size:10pt;
-    width:250px; padding:2px;
+    font-family:Arial; font-size:10pt; width:250px; padding:2px;
   }
   .postForm input[type=submit]{
     background:#F0E0D6; border:1px solid #000; width:auto; cursor:pointer; padding:3px 10px;
@@ -70,9 +67,7 @@
     background:#F0E0D6;
     border:1px solid #D9BFB7;
     border-left:none; border-top:none;
-    display:table;
-    padding:2px;
-    margin-left:20px;
+    display:table; padding:2px; margin-left:20px;
   }
   .postInfo{font-size:10pt}
   .subject{color:#CC1105; font-weight:bold}
@@ -89,10 +84,8 @@
   .spoiler:hover{color:#fff}
 
   .gateBtn{
-    background:#CC1105; color:#fff;
-    border:1px solid #000;
-    padding:8px 15px;
-    font-family:Arial; font-weight:bold; font-size:11pt;
+    background:#CC1105; color:#fff; border:1px solid #000;
+    padding:8px 15px; font-family:Arial; font-weight:bold; font-size:11pt;
     cursor:pointer; width:100%; margin-top:10px;
   }
   .gateBtn:hover{background:#AF0A0F}
@@ -103,12 +96,21 @@
     padding:6px; margin:15px 20px; border:1px solid #000;
   }
   .footer{text-align:center; font-size:8pt; color:#999; padding:20px}
-  .topClock{
-    background:#E04000; color:#fff;
-    font-size:11px; padding:4px 8px;
-    display:flex; justify-content:space-between;
-    border-bottom:2px solid #800000;
-    font-weight:bold;
+
+  /* === MASKOT PBear - 2 TEMPAT === */
+  .maskot-banner{ text-align:center; margin:10px 0 0 0; }
+  .maskot-banner img{ width:110px; border:1px solid #D9BFB7; background:#fff; padding:2px; }
+  .maskot-fixed{
+    position:fixed; right:5px; bottom:5px;
+    width:95px; z-index:99; cursor:pointer;
+    filter:drop-shadow(2px 2px 0 #D9BFB7);
+  }
+  .maskot-fixed img{ width:100% }
+  .maskot-bubble{
+    display:none; position:fixed;
+    right:105px; bottom:80px;
+    background:#F0E0D6; border:1px solid #D9BFB7;
+    padding:6px 8px; font-size:10pt; width:150px; z-index:100;
   }
 </style>
 </head>
@@ -124,7 +126,13 @@
   [ <a href="#">a</a> / <a href="#">b</a> / <a href="#">c</a> / <a href="#">g</a> / <a href="#">gif</a> / <a href="#">h</a> / <a href="#">pol</a> / <a href="#">r9k</a> / <a href="#">v</a> / <a href="#">vg</a> / <span class="current">sys</span> / <a href="#">x</a> ] [ <a href="#">Settings</a> ] [ <a href="#">Home</a> ]
 </div>
 
-<div style="text-align:center; margin-top:15px; font-size:9pt; color:#800000;">[ SYSTEM_404 - GATE V3 ]</div>
+<!-- MASKOT TEMPAT 1: BANNER -->
+<div class="maskot-banner">
+  <img src="pbear.png" alt="PBear">
+  <div style="font-size:9pt; color:#666;">PBear says: lurk more, think before you click</div>
+</div>
+
+<div style="text-align:center; margin-top:10px; font-size:9pt; color:#800000;">[ SYSTEM_404 - GATE V3 ]</div>
 <h1 class="boardTitle">/sys/ - SYSTEM_404</h1>
 <div class="boardSubtitle">MULTI-FILE SYSTEM - 7 Files • 2 Keys • 2 Encrypted Files • 1 Encrypted Message</div>
 <hr>
@@ -206,8 +214,14 @@
   SYSTEM_404 - All rights reserved - Style: Yotsuba
 </div>
 
+<!-- MASKOT TEMPAT 2: POJOK KANAN BAWAH -->
+<div class="maskot-bubble" id="bubble">Halo! Aku PBear.<br>Jangan refresh, timer jalan terus loh!</div>
+<div class="maskot-fixed" onclick="ngomong()">
+  <img src="pbear.png" alt="PBear">
+</div>
+
 <script>
-  // === JAM LIVE - NGIKUTIN SIAPA YANG BUKA ===
+  // === JAM LIVE - NGIKUTIN LOKASI YANG BUKA ===
   function updateJam(){
     let now = new Date();
     let jam = String(now.getHours()).padStart(2,'0');
@@ -216,18 +230,16 @@
     let jamLengkap = jam + ":" + menit + ":" + detik;
     let zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-    // Jam di atas
     let elJam = document.getElementById('jam');
     if(elJam) elJam.innerText = jamLengkap + " (" + zona + ")";
 
-    // Jam di terminal - TIDAK DITIMPA LAGI
     let term = document.getElementById('terminal');
     if(term) term.innerHTML = "&gt; init... [ SYS: ENCRYPTED ] [ " + jamLengkap + " ] [ " + zona + " ] [ ● REC ]<br>&gt; files: 7 files linked";
   }
   updateJam();
   setInterval(updateJam, 1000);
 
-  // === TANGGAL POST = JAM ASLI, BUKAN HARDCODE ===
+  // === TANGGAL POST = JAM ASLI ===
   function updateTanggalPost(){
     let now = new Date();
     let tgl = (now.getMonth()+1) + "/" + now.getDate() + "/" + String(now.getFullYear()).slice(2);
@@ -239,13 +251,27 @@
   }
   updateTanggalPost();
 
-  // === FUNGSI GATE - KALO ADA c.js, PAKE ITU, KALO GA ADA, TETAP JALAN ===
-  function cekLock(){
-    if(typeof window.cekLockOriginal === 'function') return window.cekLockOriginal();
-    return false;
+  // === MASKOT NGOMONG ===
+  let kalimat = [
+    "Halo! Aku PBear.",
+    "Lurk more!",
+    "Jangan refresh, timer jalan terus!",
+    "3x salah = ke-lock 30 detik!",
+    "Think before you click!",
+    "Kamu pasti bisa buka VAULT!"
+  ];
+  let i = 0;
+  function ngomong(){
+    let b = document.getElementById('bubble');
+    b.style.display = 'block';
+    b.innerHTML = kalimat[i % kalimat.length];
+    i++;
+    setTimeout(()=>{ b.style.display='none'; }, 2500);
   }
+
+  // === GATE ===
   function masukP1(){ window.location.href="p1.html"; }
   function pesan(t){ document.getElementById('pesan').innerText=t; }
 </script>
 </body>
-        </html>
+</html>
