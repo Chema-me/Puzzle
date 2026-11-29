@@ -3,33 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SYSTEM_404</title>
-<link rel="stylesheet" href="s.css">
+<title>/sys/ - SYSTEM_404</title>
+<style>
+  /* === 4CHAN YOTSUBA - ORIGINAL STYLE === */
+  body{
+    background:#FFFFEE;
+    color:#000;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:10pt;
+    margin:0;
+  }
+  a{color:#0000EE; text-decoration:underline}
+  a:hover{color:#DD0000}
+  a.quotelink{color:#D00; text-decoration:underline}
+  a.quotelink:hover{color:#F00}
+
+  /* BOARD LIST ATAS - kayak 4chan beneran */
+  .boardList{
+    font-size:9pt;
+    padding:5px;
+    background:#F0E0D6;
+    border-bottom:1px solid #D9BFB7;
+    text-align:center;
+  }
+  .boardList a{margin:0 2px}
+  .boardList .current{font-weight:bold; color:#CC1105}
+
+  .boardBanner{
+    text-align:center;
+    margin:15px 0 5px 0;
+  }
+  .boardTitle{
+    font-family:Tahoma, sans-serif;
+    font-size:28pt;
+    font-weight:bold;
+    color:#AF0A0F;
+    letter-spacing:-2px;
+    text-align:center;
+    margin:0;
+  }
+  .boardSubtitle{
+    text-align:center;
+    font-size:9pt;
+    color:#666;
+    margin-bottom:15px;
+  }
+  hr{border:0; border-top:1px solid #D9BFB7; margin:15px 0}
+  hr.abovePostForm{width:90%}
+
+  /* FORM - Post a Reply */
+  .postForm{
+    margin:0 auto;
+    width:fit-content;
+  }
+  .postForm table{border-collapse:collapse}
+  .postForm td:first-child{
+    background:#EEAA88;
+    color:#000;
+    font-weight:bold;
+    border:1px solid #000;
+    padding:2px 5px;
+    font-size:10pt;
+  }
+  .postForm td:last-child{
+    border:1px solid #000;
+    padding:0;
+  }
+  .postForm input, .postForm textarea{
+    border:none; outline:none;
+    font-family:Arial; font-size:10pt;
+    width:250px; padding:2px;
+  }
+  .postForm input[type=submit]{
+    background:#F0E0D6; border:1px solid #000; width:auto; cursor:pointer; padding:3px 10px;
+  }
+
+  /* THREAD */
+  .thread{margin:0 20px}
+  .post{margin:4px 0; overflow:hidden}
+  .post.op .postInfo{margin-bottom:5px}
+  .post.reply{
+    background:#F0E0D6;
+    border:1px solid #D9BFB7;
+    border-left:none; border-top:none;
+    display:table;
+    padding:2px;
+    margin-left:20px;
+  }
+  .postInfo{font-size:10pt}
+  .subject{color:#CC1105; font-weight:bold}
+  .name{color:#117743; font-weight:bold}
+  .name.sys{color:#CC1105}
+  .dateTime{color:#000; font-size:10pt}
+  .postNum a{color:#000; text-decoration:none}
+  .postNum a:hover{color:#DD0000}
+  .fileText{font-size:9pt; margin:5px 0}
+  .fileText a{color:#0000EE}
+  blockquote{margin:10px 20px}
+  .quote{color:#789922}
+  .redtext{color:#AF0A0F; font-weight:bold}
+  .spoiler{background:#000; color:#000}
+  .spoiler:hover{color:#fff}
+
+  /* TOMBOL GATE */
+  .gateBtn{
+    background:#CC1105; color:#fff;
+    border:1px solid #000;
+    padding:8px 15px;
+    font-family:Arial; font-weight:bold; font-size:11pt;
+    cursor:pointer; width:100%; margin-top:10px;
+  }
+  .gateBtn:hover{background:#AF0A0F}
+  .hint{font-size:9pt; text-align:center; margin-top:8px; cursor:pointer; color:#0000EE; text-decoration:underline}
+  .terminal{
+    background:#000; color:#00FF00;
+    font-family:"Courier New", monospace; font-size:10pt;
+    padding:6px; margin:15px 20px; border:1px solid #000;
+  }
+  .footer{text-align:center; font-size:8pt; color:#999; padding:20px}
+</style>
 </head>
 <body>
-<div id="noise"></div>
-<div class="wrap">
-<div class="top"><span>● SYS: ENCRYPTED</span><span id="jam">00:00:00</span><span>● REC</span></div>
-<div class="box">
-<h1>GATE V3</h1>
-<p class="sub">MULTI-FILE SYSTEM<br>7 Files • 2 Keys • 2 Encrypted Files • 1 Encrypted Message<br>If 1 file falls, 6 others are still safe.</p>
-<div class="soal">
-<b>STRUCTURE:</b><br>
-[GATE] -> [CHALLENGE 1] -> [CHALLENGE 2] -> [VAULT]<br><br>
-- Every room has its own file<br>
-- Every room has its own trap<br>
-- 3 wrong attempts = All rooms locked for 30 seconds<br>
-- Refresh does not help, timer keeps running
+
+<!-- BOARD LIST -->
+<div class="boardList">
+  [ <a href="#">a</a> / <a href="#">b</a> / <a href="#">c</a> / <a href="#">g</a> / <a href="#">gif</a> / <a href="#">h</a> / <a href="#">pol</a> / <a href="#">r9k</a> / <a href="#">v</a> / <a href="#">vg</a> / <span class="current">sys</span> / <a href="#">x</a> ] [ <a href="#">Settings</a> ] [ <a href="#">Home</a> ]
 </div>
-<button onclick="masukP1()">▶ ENTER CHALLENGE 1</button>
-<div id="pesan"></div>
-<div class="hint" onclick="pesan('No free hints. Think.')">need a hint?</div>
+
+<!-- BANNER -->
+<div class="boardBanner">
+  <div style="font-size:9pt; color:#800000;">[ SYSTEM_404 - GATE V3 ]</div>
 </div>
-<div class="terminal" id="terminal">> init...</div>
+<h1 class="boardTitle">/sys/ - SYSTEM_404</h1>
+<div class="boardSubtitle">MULTI-FILE SYSTEM - 7 Files • 2 Keys • 2 Encrypted Files • 1 Encrypted Message</div>
+<hr>
+
+<!-- POST FORM - ALA 4CHAN -->
+<div class="postForm">
+  <table>
+    <tr><td>Name</td><td><input value="Anonymous"></td></tr>
+    <tr><td>Subject</td><td><input value="GATE V3"></td></tr>
+    <tr><td>Comment</td><td><textarea rows="3">If 1 file falls, 6 others are still safe.</textarea></td></tr>
+    <tr><td></td><td><input type="submit" value="Post" onclick="pesan('No free hints. Think.'); return false;"></td></tr>
+  </table>
 </div>
+<hr class="abovePostForm">
+
+<!-- THREAD -->
+<div class="thread">
+
+  <!-- OP POST -->
+  <div class="post op">
+    <div class="postInfo">
+      <span class="subject">GATE V3</span>
+      <span class="name sys">Anonymous ## SYS</span>
+      <span class="dateTime">11/29/26(Sun)22:00:00</span>
+      <span class="postNum">No.<a href="#">000001</a> <a href="#" class="quotelink">▶</a> <a href="#">[Reply]</a></span>
+    </div>
+    <div class="fileText">File: <a href="#">gate_v3.png</a> - (12 KB, 300x300)</div>
+    <blockquote>
+      <span class="quote">&gt; 7 Files • 2 Keys • 2 Encrypted Files • 1 Encrypted Message</span><br>
+      <span class="quote">&gt; If 1 file falls, 6 others are still safe.</span><br><br>
+      Welcome to GATE V3.<br>
+      Every room has its own file.<br>
+      Every room has its own trap.<br>
+      <span class="redtext">3 wrong attempts = All rooms locked for 30 seconds</span><br>
+      Refresh does not help, timer keeps running.<br><br>
+      <span class="spoiler">SPOILER: think before you click</span>
+    </blockquote>
+  </div>
+
+  <!-- REPLY 1 - STRUCTURE -->
+  <div class="post reply">
+    <div class="postInfo">
+      <span class="subject">Re: GATE V3</span>
+      <span class="name">Anonymous</span>
+      <span class="dateTime">11/29/26(Sun)22:00:01</span>
+      <span class="postNum">No.<a href="#">000002</a></span>
+      <a href="#" class="quotelink">&gt;&gt;000001</a>
+    </div>
+    <blockquote>
+      <b>STRUCTURE:</b><br>
+      [GATE] -&gt; [CHALLENGE 1] -&gt; [CHALLENGE 2] -&gt; [VAULT]<br><br>
+      - Every room has its own file<br>
+      - Every room has its own trap<br>
+      - 3 wrong attempts = All rooms locked for 30 seconds<br>
+      - Refresh does not help, timer keeps running<br><br>
+      <button class="gateBtn" onclick="masukP1()">▶ ENTER CHALLENGE 1</button>
+      <div id="pesan" style="margin-top:8px; color:#AF0A0F; font-weight:bold; font-size:10pt;"></div>
+      <div class="hint" onclick="pesan('No free hints. Think.')">need a hint?</div>
+    </blockquote>
+  </div>
+
+  <!-- REPLY 2 - BIAR MAKIN MIRIP THREAD -->
+  <div class="post reply">
+    <div class="postInfo">
+      <span class="subject"></span>
+      <span class="name">Anonymous</span>
+      <span class="dateTime">11/29/26(Sun)22:00:05</span>
+      <span class="postNum">No.<a href="#">000003</a></span>
+      <a href="#" class="quotelink">&gt;&gt;000002</a>
+    </div>
+    <blockquote>
+      <span class="quote">&gt;&gt;000002</span><br>
+      <span class="quote">&gt; need a hint?</span><br>
+      no. lurk more.
+    </blockquote>
+  </div>
+
+</div>
+
+<div class="terminal" id="terminal">&gt; init... [ SYS: ENCRYPTED ] [ <span id="jam">00:00:00</span> ] [ ● REC ]</div>
+
+<div class="footer">
+  [ <a href="#">Home</a> ] [ <a href="#">Rules</a> ] [ <a href="#">FAQ</a> ] [ <a href="#">Legal</a> ]<br>
+  SYSTEM_404 - All rights reserved - Style: Yotsuba
+</div>
+
 <script src="c.js"></script>
 <script>
-function masukP1(){ if(cekLock()) return; window.location.href="p1.html"; }
+  setInterval(()=>{ let d=new Date(); document.getElementById('jam').innerText=d.toLocaleTimeString('en-GB'); },1000);
+  function masukP1(){ if(typeof cekLock==='function' && cekLock()) return; window.location.href="p1.html"; }
+  function pesan(t){ document.getElementById('pesan').innerText=t; }
 </script>
 </body>
-</html>
+  </html>
